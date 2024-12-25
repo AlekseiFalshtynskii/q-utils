@@ -1,11 +1,13 @@
 plugins {
+    id "io.spring.dependency-management"
     id "java-library"
     id "maven-publish"
 }
 
 apply from: "gradle/libraries.gradle"
+apply from: "gradle/repositories.gradle"
 
-version = "3.0.0"
+version = "3.0.1"
 group = "ru.b.q"
 compileJava.options.encoding = "UTF-8"
 compileTestJava.options.encoding = "UTF-8"
@@ -17,37 +19,38 @@ java {
     withSourcesJar()
 }
 
-repositories {
-    maven {
-        url "https://maven.repo-ci.sfera.inno.local/repository/q-maven"
-        credentials {
-            username "$nexusUserName"
-            password "$nexusUserPassword"
-        }
+dependencyManagement {
+    imports {
+        mavenBom("ru.b.q:q-dependencies:${qDependenciesVersion}")
     }
 }
 
 dependencies {
-    implementation "org.apache.commons:commons-lang3:${commonsLangVersion}"
-    implementation "org.apache.commons:commons-collections4:${commonsCollections4Version}"
-    implementation "com.fasterxml.jackson.core:jackson-annotations:${jacksonVersion}"
-    implementation "com.fasterxml.jackson.core:jackson-core:${jacksonVersion}"
-    implementation "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
-    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jacksonVersion}"
-    implementation "com.google.guava:guava:${guavaVersion}"
-    implementation "org.jsoup:jsoup:${jsoupVersion}"
-    implementation "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
+    implementation "org.apache.commons:commons-lang3"
+    implementation "org.apache.commons:commons-collections4"
+    implementation "com.fasterxml.jackson.core:jackson-annotations"
+    implementation "com.fasterxml.jackson.core:jackson-core"
+    implementation "com.fasterxml.jackson.core:jackson-databind"
+    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
+    implementation "com.google.guava:guava"
+    implementation "org.jsoup:jsoup"
+    implementation "org.springframework.boot:spring-boot-starter-log4j2"
+    implementation "org.springframework.boot:spring-boot-starter-security"
 
-    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    compileOnly "org.projectlombok:lombok"
 
-    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
-    annotationProcessor "org.springframework.boot:spring-boot-configuration-processor:${springBootVersion}"
+    annotationProcessor "org.projectlombok:lombok"
+    annotationProcessor "org.springframework.boot:spring-boot-configuration-processor"
 
-    testImplementation "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
 
-    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+    testCompileOnly "org.projectlombok:lombok"
 
-    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+    testAnnotationProcessor "org.projectlombok:lombok"
+}
+
+configurations.configureEach {
+    exclude group: "org.springframework.boot", module: "spring-boot-starter-logging"
 }
 
 tasks.named("compileJava") {
@@ -62,6 +65,15 @@ publishing {
     publications {
         maven(MavenPublication) {
             from components.java
+
+            versionMapping {
+                usage("java-api") {
+                    fromResolutionOf("runtimeClasspath")
+                }
+                usage("java-runtime") {
+                    fromResolutionResult()
+                }
+            }
         }
     }
 

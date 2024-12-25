@@ -1,6 +1,6 @@
 # Библиотека общих утилитных методов
 
-#### 3.0.0
+#### 3.0.1
 
 Поддерживает Spring Boot 3, JDK 21
 
@@ -11,6 +11,6 @@
 #### 1. Добавить в зависимости библиотеку
 
 ~~~
-implementation "ru.b.q:q-utils:${qUtilsVersion}"
+implementation "ru.b.q:q-utils"
 ~~~
 

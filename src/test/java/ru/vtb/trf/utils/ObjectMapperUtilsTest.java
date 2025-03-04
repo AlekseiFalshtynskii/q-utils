@@ -8,8 +8,10 @@ import static ru.b.q.utils.ObjectMapperUtils.read;
 import static ru.b.q.utils.ObjectMapperUtils.readList;
 import static ru.b.q.utils.ObjectMapperUtils.readMap;
 import static ru.b.q.utils.ObjectMapperUtils.readSet;
+import static ru.b.q.utils.ObjectMapperUtils.toJsonNode;
 import static ru.b.q.utils.ObjectMapperUtils.writeValueAsString;
 
+import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 import ru.b.q.utils.dto.TestDTO;
 
@@ -83,5 +85,14 @@ class ObjectMapperUtilsTest {
   @Test
   void testReadMap_exception() {
     assertThrows(IllegalArgumentException.class, () -> readMap("/undefined.json", Long.class, TestDTO.class));
+  }
+
+  @Test
+  void testToJsonNode() {
+    var dto = new TestDTO();
+    dto.setId(666L);
+    dto.setName("Baphomet");
+    dto.setValue(BigDecimal.valueOf(666));
+    assertDoesNotThrow(() -> toJsonNode(dto));
   }
 }

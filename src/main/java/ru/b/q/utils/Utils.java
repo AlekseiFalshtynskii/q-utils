@@ -16,6 +16,7 @@ import static ru.b.q.utils.Constants.LF;
 import static ru.b.q.utils.Constants.QUOTE;
 import static ru.b.q.utils.Constants.SPACE;
 
+import io.opentelemetry.api.trace.Span;
 import java.util.Collection;
 import java.util.Objects;
 import java.util.Set;
@@ -84,5 +85,12 @@ public class Utils {
 
   public static <T> Set<Long> toLongSet(Collection<T> dataList, Function<T, Long> mapper) {
     return dataList.stream().map(mapper).filter(Objects::nonNull).collect(toSet());
+  }
+
+  public static String spanString() {
+    return "LazySpan(%s/%s)".formatted(
+        Span.current().getSpanContext().getTraceId(),
+        Span.current().getSpanContext().getSpanId()
+    );
   }
 }

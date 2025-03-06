@@ -9,6 +9,7 @@ import static ru.b.q.utils.Utils.abbreviate;
 import static ru.b.q.utils.Utils.htmlToText;
 import static ru.b.q.utils.Utils.modifyDivNme;
 import static ru.b.q.utils.Utils.setAuthentication;
+import static ru.b.q.utils.Utils.spanString;
 import static ru.b.q.utils.Utils.toLongArray;
 import static ru.b.q.utils.Utils.toLongSet;
 import static ru.b.q.utils.Utils.toStringArray;
@@ -131,5 +132,10 @@ class UtilsTest {
         Arguments.of(List.of(dto6, dto66), mapper, Set.of(6L, 66L)),
         Arguments.of(List.of(dto6, dto66, dto666), mapper, Set.of(6L, 66L, 666L))
     );
+  }
+
+  @Test
+  void testSpanString() {
+    assertEquals("LazySpan(00000000000000000000000000000000/0000000000000000)", spanString());
   }
 }

@@ -9,6 +9,7 @@ import static lombok.AccessLevel.PRIVATE;
 import static ru.b.q.utils.ResourceReader.getInputStream;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer;
@@ -87,5 +88,9 @@ public class ObjectMapperUtils {
     return OBJECT_MAPPER.readValue(getInputStream(jsonPath),
         OBJECT_MAPPER.getTypeFactory().constructMapType(HashMap.class, key, type)
     );
+  }
+
+  public static JsonNode toJsonNode(Object object) {
+    return OBJECT_MAPPER.convertValue(object, JsonNode.class);
   }
 }

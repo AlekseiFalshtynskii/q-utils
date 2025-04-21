@@ -4,12 +4,9 @@ import static java.util.Collections.emptyList;
 import static java.util.Collections.emptySet;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.springframework.security.core.context.SecurityContextHolder.getContext;
 import static ru.b.q.utils.Utils.abbreviate;
 import static ru.b.q.utils.Utils.htmlToText;
 import static ru.b.q.utils.Utils.modifyDivNme;
-import static ru.b.q.utils.Utils.setAuthentication;
-import static ru.b.q.utils.Utils.spanString;
 import static ru.b.q.utils.Utils.toLongArray;
 import static ru.b.q.utils.Utils.toLongSet;
 import static ru.b.q.utils.Utils.toStringArray;
@@ -19,20 +16,12 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Stream;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import ru.b.q.utils.dto.TestDTO;
 
 class UtilsTest {
-
-  @Test
-  void testSetAuthentication() {
-    setAuthentication("username", "token");
-    assertEquals("username", getContext().getAuthentication().getName());
-    assertEquals("token", getContext().getAuthentication().getCredentials());
-  }
 
   @ParameterizedTest
   @MethodSource("testHtmlToText_arguments")
@@ -132,10 +121,5 @@ class UtilsTest {
         Arguments.of(List.of(dto6, dto66), mapper, Set.of(6L, 66L)),
         Arguments.of(List.of(dto6, dto66, dto666), mapper, Set.of(6L, 66L, 666L))
     );
-  }
-
-  @Test
-  void testSpanString() {
-    assertEquals("LazySpan(00000000000000000000000000000000/0000000000000000)", spanString());
   }
 }

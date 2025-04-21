@@ -1,15 +1,19 @@
+### 3.1.2 (21.04.2025)
+
+- Секурные методы перенесены в web-security-config
+
 ### 3.1.1 (06.03.2025)
 
-Добавлены методы spanString() и toJsonNode()
+- Добавлены методы spanString() и toJsonNode()
 
 ### 3.1.0 (16.01.2025)
 
-Поднята версия q-dependencies:1.1.0
+- Поднята версия q-dependencies:1.1.0
 
 ### 3.0.1 (25.12.2024)
 
-Применен проектный BOM - q-dependencies
+- Применен проектный BOM - q-dependencies
 
 ### 3.0.0 (24.10.2024)
 
-Подняты версии Spring Boot 3.2.2 и JDK 21
+- Подняты версии Spring Boot 3.2.2 и JDK 21

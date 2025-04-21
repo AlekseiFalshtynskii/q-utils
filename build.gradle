@@ -7,7 +7,7 @@ plugins {
 apply from: "gradle/libraries.gradle"
 apply from: "gradle/repositories.gradle"
 
-version = "3.1.1"
+version = "3.1.2"
 group = "ru.b.q"
 compileJava.options.encoding = "UTF-8"
 compileTestJava.options.encoding = "UTF-8"
@@ -31,12 +31,11 @@ dependencies {
     implementation "com.fasterxml.jackson.core:jackson-databind"
     implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
     implementation "com.google.guava:guava"
-    implementation "io.opentelemetry:opentelemetry-api"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.apache.commons:commons-collections4"
     implementation "org.jsoup:jsoup"
     implementation "org.springframework.boot:spring-boot-starter-log4j2"
-    implementation "org.springframework.boot:spring-boot-starter-security"
+    implementation "org.springframework.boot:spring-boot-starter-web"
 
     compileOnly "org.projectlombok:lombok"
 

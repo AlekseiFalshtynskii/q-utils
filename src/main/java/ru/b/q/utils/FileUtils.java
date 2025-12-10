@@ -20,4 +20,8 @@ public class FileUtils {
     responseHeaders.set(CONTENT_DISPOSITION, "attachment; filename*=utf-8''" + encode(fileName, UTF_8));
     return ok().headers(responseHeaders).body(content);
   }
+
+  public static String getFileName(ResponseEntity<byte[]> responseEntity) {
+    return responseEntity.getHeaders().getContentDisposition().getFilename();
+  }
 }

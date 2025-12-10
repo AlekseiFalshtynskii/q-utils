@@ -7,7 +7,7 @@ plugins {
 apply from: "gradle/libraries.gradle"
 apply from: "gradle/repositories.gradle"
 
-version = "3.4.0"
+version = "3.4.1"
 group = "ru.b.q"
 compileJava.options.encoding = "UTF-8"
 compileTestJava.options.encoding = "UTF-8"
@@ -26,10 +26,8 @@ dependencyManagement {
 }
 
 dependencies {
-    implementation "com.fasterxml.jackson.core:jackson-annotations"
-    implementation "com.fasterxml.jackson.core:jackson-core"
-    implementation "com.fasterxml.jackson.core:jackson-databind"
-    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
+    api "org.jeasy:easy-random-core"
+
     implementation "com.google.guava:guava"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.apache.commons:commons-collections4"
@@ -39,8 +37,8 @@ dependencies {
 
     compileOnly "org.projectlombok:lombok"
 
-    annotationProcessor "org.projectlombok:lombok"
     annotationProcessor "org.springframework.boot:spring-boot-configuration-processor"
+    annotationProcessor "org.projectlombok:lombok"
 
     testImplementation "org.springframework.boot:spring-boot-starter-test"
 
